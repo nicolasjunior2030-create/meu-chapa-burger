@@ -9,7 +9,7 @@ import esbuild from 'esbuild';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const SAIDA = path.resolve(AQUI, '..');
-const ENDERECO = (process.env.ENDERECO || 'https://nicolasjunior2030-create.github.io/meu-chapa-burger/').replace(/\/?$/, '/');
+const ENDERECO = (process.env.ENDERECO || 'https://meu-chapa-burger.njsites.workers.dev/').replace(/\/?$/, '/');
 const FONE = '5584981249396';
 const TITULO = 'Meu Chapa Burger | Hambúrguer artesanal em Natal, RN';
 const RESUMO = 'Hambúrgueres caseiros, baguetes, combos, fritas, milk shakes e açaí em Felipe Camarão, Natal. Veja o cardápio com preços e peça pelo WhatsApp. Quarta a domingo, das 18h às 23h.';
