@@ -1,0 +1,6 @@
+{
+  // Publicação na Cloudflare: o site é estático e fica na raiz do repositório.
+  "name": "meu-chapa-burger",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "not_found_handling": "404-page" }
+}
