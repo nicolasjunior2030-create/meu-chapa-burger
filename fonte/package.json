@@ -1,0 +1,7 @@
+{
+  "name": "meu-chapa-burger",
+  "private": true,
+  "type": "module",
+  "scripts": { "gera": "node gera.mjs" },
+  "dependencies": { "esbuild": "0.28.2", "htmlparser2": "^12.0.0", "preact": "^10.0.0", "preact-render-to-string": "^6.0.0" }
+}

@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meu Chapa Burger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap">
+<style>
+html{scroll-padding-top:150px}
+body{margin:0;background:#0B0908}
+a{color:#F5C117}a:hover{color:#FFDA5C}
+:focus-visible{outline:3px solid #F5C117;outline-offset:3px}
+.disp{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.wrap{max-width:clamp(1280px,80vw,1760px);margin-inline:auto;padding-inline:clamp(20px,5vw,64px);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;box-sizing:border-box;border:0;border-radius:4px;font:inherit;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;background:#D81E2C;color:#fff;transition:background-color .18s,color .18s,transform .18s,border-color .18s}
+.btn:hover{background:#F0303E;color:#fff}.btn:active{transform:scale(.96)}
+.btn.sec{background:transparent;color:#FAF7F2;box-shadow:inset 0 0 0 2px #FAF7F2}.btn.sec:hover{background:#FAF7F2;color:#0B0908}
+.btn.add{min-height:46px;padding:0 18px;font-size:15px}.btn.add svg{transition:transform .25s}.btn.add:hover svg{transform:rotate(90deg)}
+.lnk{color:#FAF7F2;text-decoration:none;font-weight:600;font-size:16px;padding:12px 0;background:linear-gradient(#D81E2C,#D81E2C) 0 calc(100% - 8px)/0 3px no-repeat;transition:background-size .25s}.lnk:hover{color:#fff;background-size:100% 3px}
+.hero{position:relative;min-height:clamp(800px,58vw,1080px);display:flex;align-items:center;overflow:hidden}
+.palco{position:absolute;inset:0;width:100%;max-width:1920px;margin-inline:auto}
+.burger{position:absolute;left:21%;top:50%;width:114%;max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;translate:0 -52%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.cred{position:absolute;right:max(20px,calc(50% - 860px));bottom:14px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.chip{flex:none;min-height:46px;padding:0 17px;border:0;border-radius:4px;background:#231A17;color:#FAF7F2;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .18s,color .18s}.chip:hover{background:#3A2A24}.chip[aria-pressed="true"]{background:#FAF7F2;color:#0B0908}
+.cat{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;padding:56px 0;border-top:1px solid #2E2420}
+.cat-combos{background:#A81220;border:0;border-radius:6px;padding:56px clamp(20px,3vw,40px);margin-block:8px}.cat+.cat-combos{border:0}
+.cat-larga{grid-template-columns:minmax(0,1fr);gap:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:#171110;border-radius:6px;overflow:hidden;transition:background-color .3s}.card:hover{background:#261B17}
+.card:not(.fotao){flex-direction:row}.card:not(.fotao) .foto{flex:0 0 116px;background:#211713}.card:not(.fotao) .info{min-width:0;padding:18px}
+.slot{display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;min-height:132px;padding:0 6px 12px;background:#211713 center calc(50% - 12px)/58px no-repeat;color:#CDB98C;font-size:12px;line-height:1.3;text-align:center}
+.i-burger{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 28c0-11 10-17 23-17s23 6 23 17z%22/%3E%3Cpath d=%22M7 35c4 4 8-1 12.500 2s8 1 12.500-1 8 4 12.500 1 8 0 12.500-2%22/%3E%3Cpath d=%22M9 43h46%22/%3E%3Cpath d=%22M9 48h46c0 5-3 7-7 7H16c-4 0-7-2-7-7z%22/%3E%3Cpath d=%22M24 19h.1M32 16.500h.1M40 19h.1%22/%3E%3C/svg%3E')}
+.i-baguete{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 30c0-8 6-12 14-12h28c8 0 14 4 14 12z%22/%3E%3Cpath d=%22M18 18l5 6M29 18l5 6M40 18l5 6%22/%3E%3Cpath d=%22M4 36c4 4 7-1 11 2s7 1 11-1 8 4 12 1 7 0 11-1 7 2 11-1%22/%3E%3Cpath d=%22M5 43h54c0 5-4 8-10 8H15c-6 0-10-3-10-8z%22/%3E%3C/svg%3E')}
+.i-pao{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 28c-6-4-4-15 7-15h24c11 0 13 11 7 15v23H13z%22/%3E%3Cpath d=%22M21 28c-3-2-2-8 3-8h16c5 0 6 6 3 8v15H21z%22/%3E%3C/svg%3E')}
+.i-fritas{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 31h36l-5 25H19z%22/%3E%3Cpath d=%22M19 31V15h6v16M25 31V9h7v22M32 31V13h6v18M38 31V17h6v14%22/%3E%3C/svg%3E')}
+.i-aneis{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2223%22 cy=%2237%22 r=%2217%22/%3E%3Ccircle cx=%2223%22 cy=%2237%22 r=%228%22/%3E%3Cpath d=%22M31 14a15 15 0 1 1 11 26.500M37 21.500a7 7 0 1 1 5 11.500%22/%3E%3C/svg%3E')}
+.i-combo{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 37c0-7 7-11 15-11s15 4 15 11z%22/%3E%3Cpath d=%22M3 43h30%22/%3E%3Cpath d=%22M3 48h30c0 4-2 6-6 6H9c-4 0-6-2-6-6z%22/%3E%3Cpath d=%22M38 24h22l-3 30H41z%22/%3E%3Cpath d=%22M36 24h26M48 24l3-14h7%22/%3E%3C/svg%3E')}
+.i-shake{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 26h28l-4 31H22z%22/%3E%3Cpath d=%22M15 26h34%22/%3E%3Cpath d=%22M19 26c0-8 6-12 13-12s13 4 13 12%22/%3E%3Cpath d=%22M35 14l4-9%22/%3E%3Cpath d=%22M20 38h24%22/%3E%3C/svg%3E')}
+.i-acai{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 33h50c0 14-10 22-25 22S7 47 7 33z%22/%3E%3Cpath d=%22M13 33c1-7 6-9 10-7 2-7 13-7 15 0 5-3 11 0 13 7%22/%3E%3Cpath d=%22M27 27h.1M34 25h.1M42 30h.1M21 31h.1%22/%3E%3C/svg%3E')}
+.i-copo{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 18h30l-4 39H21z%22/%3E%3Cpath d=%22M19 31h26%22/%3E%3Cpath d=%22M33 18l4-11h7%22/%3E%3C/svg%3E')}
+.i-garrafa{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M27 6h10v8c0 5 7 8 7 16v23c0 3-2 5-5 5H25c-3 0-5-2-5-5V30c0-8 7-11 7-16z%22/%3E%3Cpath d=%22M20 34h24M20 46h24M26 14h12%22/%3E%3C/svg%3E')}
+.i-lata{background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22 stroke=%22%23F5C117%22 stroke-width=%222.600%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 8h22l4 6v36l-4 6H21l-4-6V14z%22/%3E%3Cpath d=%22M17 14h30M17 50h30M29 8h6%22/%3E%3C/svg%3E')}
+.cat-combos .card,.cat-combos .slot,.cat-combos .card:not(.fotao) .foto{background-color:#0F0A09}
+.esc{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#B9ADA2}.sel{width:100%;box-sizing:border-box;min-height:46px;padding:0 10px;border:1.5px solid #7A665A;border-radius:4px;background:#0B0908;color:#FAF7F2;font:inherit;font-size:16px}
+.lista{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:56px}.lista li{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:18px;break-inside:avoid}.lista i{flex:1;border-bottom:2px dotted #6A5548}.lista li span:last-child{font-weight:800;color:#F5C117;white-space:nowrap}
+.ex{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;padding:6px 10px;border:1.5px solid #8A8077;border-radius:3px;background:transparent;color:#141110;font:inherit;font-size:14px;line-height:1.25;text-align:left;cursor:pointer}.ex:hover{border-color:#141110}.ex[aria-pressed="true"]{background:#141110;border-color:#141110;color:#fff}
+.txt{min-height:44px;padding:0;border:0;background:transparent;color:#141110;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer}
+.cards.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.n8{grid-template-columns:repeat(4,minmax(0,1fr))}.cards.n11{grid-template-columns:repeat(12,minmax(0,1fr))}.n11>*{grid-column:span 3}.n11>:nth-child(n+9){grid-column:span 4}.cards.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.n5>*{grid-column:span 2}.n5>:nth-child(-n+2){grid-column:span 3}.fotao .info{padding:16px}.fotao .compra{gap:8px}.fotao .btn.add{padding:0 12px;gap:8px}
+.foto{overflow:hidden}.foto>*{transition:transform .5s}.card:hover .foto>*{transform:scale(1.05)}
+.info{display:flex;flex-direction:column;gap:8px;padding:20px;flex:1}.compra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px}
+.creditos{font-size:14px;line-height:1.5}.creditos summary{padding:12px 0;font-size:16px;cursor:pointer}.creditos a{color:#fff}.creditos a:hover{text-decoration-thickness:2px}.creditos ul{list-style:none;margin:0;padding:0;columns:3 300px;column-gap:40px}.creditos li{padding:5px 0;break-inside:avoid;overflow-wrap:anywhere}
+.so-mob{display:none!important}
+.campo{width:100%;box-sizing:border-box;min-height:46px;padding:11px 12px;border:1.5px solid #6B625A;border-radius:3px;background:#fff;color:#141110;font:inherit;font-size:16px}
+.qtd{width:44px;height:44px;border:1.5px solid #141110;border-radius:3px;background:transparent;color:#141110;font:inherit;font-size:20px;font-weight:700;cursor:pointer}.qtd:hover{background:#141110;color:#fff}
+.via{min-height:48px;border:1.5px solid #141110;border-radius:3px;background:transparent;color:#141110;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.via[aria-pressed="true"]{background:#141110;color:#fff}
+.comanda{position:fixed;z-index:60;top:0;right:0;width:min(460px,100%);max-height:min(100vh,940px);max-height:min(100dvh,940px);overflow-y:auto;box-sizing:border-box;background:#FBF8F2;color:#141110;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;padding:24px clamp(18px,4vw,30px) 0;animation:desce .38s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:860px){.so-desk{display:none!important}.so-mob{display:flex!important}
+.cred{right:auto;left:20px;bottom:10px}.hero{flex-direction:column;align-items:stretch;min-height:0}.palco{position:static}.burger{position:static;translate:none;width:100%;max-width:560px;margin:-38px auto -80px;aspect-ratio:1/1;display:block}.hero h1{font-size:clamp(44px,14.4vw,112px)!important}.hero p.l{font-size:17px!important}.topo{gap:10px!important}.topo .btn{padding:0 14px!important}.cat-combos{margin-inline:-14px}}
+@media (max-width:1320px){.cat{grid-template-columns:minmax(0,1fr);gap:22px;padding:40px 0}.cat-combos{padding:32px 14px}}
+@media (min-width:921px) and (max-width:1750px){.fotao .compra{flex-direction:column;align-items:stretch}}
+@media (max-width:1180px){.cards.n8{grid-template-columns:repeat(2,minmax(0,1fr))}.n11>.card{grid-column:span 4}.n11>.card:nth-child(n+10){grid-column:span 6}}
+@media (max-width:920px){.cards.fotos.fotos{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.fotos>.card.card{grid-column:auto}.cards.fotos>.card.card:first-child:nth-last-child(odd){grid-column:1/-1}}
+@media (max-width:600px){.cards.fotos.fotos{grid-template-columns:minmax(0,1fr)}.fotos>:not(:first-child){flex-direction:row}.fotos>:not(:first-child) .foto{flex:0 0 118px;position:relative}.fotos>:not(:first-child) img{position:absolute;inset:0;height:100%!important;aspect-ratio:auto!important}.fotos>:not(:first-child) .info{min-width:0;padding:14px 12px}.fotos>:not(:first-child) [data-preco]{font-size:20px!important}.fotos>:not(:first-child) .compra{flex-direction:column;align-items:stretch}.cards{gap:14px}.card:not(.fotao) .foto{flex-basis:84px}.slot{background-size:46px;padding-inline:0}.card:not(.fotao) .info{padding:14px 12px}.card:not(.fotao) [data-preco]{font-size:20px!important}.card:not(.fotao) .btn.add{padding:0 11px;gap:6px}.compra{gap:8px}.btn.add{padding:0 14px}}
+@keyframes sobe{from{opacity:0;transform:translateY(46px)}}
+@keyframes acende{from{opacity:0;transform:scale(1.2)}}
+@keyframes desce{from{transform:translateY(-104%)}}
+@keyframes pulsa{40%{transform:scale(1.35)}}
+@keyframes entra{from{opacity:0;transform:translateY(56px)}}
+:root{--sai:1.95s;--hero:2.2s;--abre:cubic-bezier(.76,0,.24,1)}
+.l{display:block;animation:sobe .8s var(--hero) cubic-bezier(.2,.8,.2,1) both}.burger{animation:acende 1.6s 1.85s cubic-bezier(.2,.7,.2,1) both}
+.intro{position:fixed;inset:0;z-index:90;overflow:hidden;visibility:hidden;animation:in-fim 2.8s linear}
+.in-p{position:absolute;left:0;right:0;background:#0B0908;animation:in-cima .82s var(--sai) var(--abre) forwards}.in-p::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#D81E2C,#FF7A1A 30%,#FFE3A8 50%,#FF7A1A 70%,#D81E2C);opacity:0;animation:in-borda .82s var(--sai) linear}
+.in-p1{top:0;height:58%}.in-p2{top:calc(58% - 1px);bottom:0;animation-name:in-baixo}.in-p2::after{top:0;bottom:auto}
+.in-luz{position:absolute;left:50%;top:58%;width:min(980px,130%);height:min(420px,56%);translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,112,30,.36),rgba(216,30,44,.13) 52%,transparent);animation:in-luz 1.95s linear both,in-some .45s var(--sai) linear forwards}
+.in-brasa{position:absolute;left:50%;bottom:calc(42% - 40px);width:min(1100px,100%);height:min(600px,58%);translate:-50% 0;animation:in-some .7s 2.05s linear forwards}
+.in-linha{position:absolute;left:50%;top:58%;width:min(540px,84%);height:3px;margin-top:-1px;translate:-50% 0;border-radius:3px;background:linear-gradient(90deg,transparent,#D81E2C 14%,#FF7A1A 34%,#FFF1CF 50%,#FF7A1A 66%,#D81E2C 86%,transparent);box-shadow:0 0 22px rgba(255,112,30,.55);animation:in-chapa .6s cubic-bezier(.16,1,.3,1) both,in-abre .5s var(--sai) cubic-bezier(.5,0,.2,1) forwards}
+.in-marca{position:absolute;left:50%;bottom:calc(42% + 20px);width:min(400px,74%,72vh);aspect-ratio:445/272;translate:-50% 0;animation:in-voa .82s var(--sai) var(--abre) forwards}
+.in-bate{position:absolute;inset:0;transform-origin:50% 100%;animation:in-bate .34s 1.38s ease-out}
+.in-corta{position:absolute;inset:0;clip-path:inset(-10% -4% -3% -4%)}
+.intro img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.in-letras{clip-path:inset(33% 0 0 102%);animation:in-letras .75s .34s cubic-bezier(.16,1,.3,1) both,in-troca .52s .88s cubic-bezier(.6,0,.3,1) both}
+.in-script{clip-path:inset(33% -2% -3% 0);animation:in-escreve .52s .88s cubic-bezier(.6,0,.3,1) both}
+.in-ponta{position:absolute;left:100%;top:80%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,243,214,.95),rgba(255,170,50,.5) 26%,rgba(255,112,30,.16) 60%,transparent);opacity:0;animation:in-ponta .52s .88s cubic-bezier(.6,0,.3,1)}
+.in-base{clip-path:inset(15.5% 40% 68% 40%);animation:in-cai .42s .98s both}.in-pao{clip-path:inset(0 40% 84.5% 40%);animation:in-cai .42s 1.13s both}
+.in-e1{clip-path:inset(0 60% 68% 0)}.in-e2{clip-path:inset(0 0 68% 60%)}.in-e1,.in-e2{transform-origin:50% 17%;animation:in-pisca .4s 1.4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes in-fim{from,to{visibility:visible}}
+@keyframes in-cima{to{transform:translateY(-101%)}}
+@keyframes in-baixo{to{transform:translateY(101%)}}
+@keyframes in-borda{0%,70%{opacity:1}}
+@keyframes in-some{to{opacity:0}}
+@keyframes in-luz{0%{opacity:0;transform:scale(.4,.3)}30%{opacity:.75;transform:none}68%{opacity:.7}74%{opacity:1;transform:scale(1.1,1.25)}88%{opacity:.75;transform:none}}
+@keyframes in-chapa{from{transform:scaleX(0);opacity:0}}
+@keyframes in-abre{40%{opacity:1}to{transform:scaleX(6);opacity:0}}
+@keyframes in-voa{to{transform:translateY(-90px) scale(.8);opacity:0}}
+@keyframes in-surge{from{opacity:0}}
+.in-cab{animation:in-surge .06s 2.72s both}
+@keyframes in-bate{30%{transform:translateY(5px) scale(1.018,.972)}65%{transform:translateY(-2px)}}
+@keyframes in-letras{from{transform:translateY(64%);filter:brightness(.5) sepia(1) saturate(7) hue-rotate(-22deg)}50%{filter:brightness(.66) sepia(.95) saturate(5) hue-rotate(-14deg)}to{transform:none;filter:brightness(1) sepia(0) saturate(1) hue-rotate(0deg)}}
+@keyframes in-troca{from{clip-path:inset(33% 0 0 0)}}
+@keyframes in-escreve{from{clip-path:inset(33% 100% -3% 0)}}
+@keyframes in-ponta{from{left:0;opacity:0}22%{opacity:1}72%{opacity:1}to{opacity:0}}
+@keyframes in-cai{from{transform:translateY(-58%);opacity:0;animation-timing-function:cubic-bezier(.5,0,.85,.55)}20%{opacity:1}60%{transform:none;animation-timing-function:ease-out}78%{transform:translateY(-3.5%);animation-timing-function:ease-in}to{transform:none}}
+@keyframes in-pisca{from{opacity:0;transform:scale(.55)}}
+@supports (animation-timeline:view()){.rev{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div id="topo" ref="{{ refRaiz }}" style="background: #0B0908; color: #FAF7F2; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.55; overflow-x: clip">
+<div class="intro" aria-hidden="true" ref="{{ refIntro }}"><i class="in-p in-p1"></i><i class="in-p in-p2"></i><i class="in-luz"></i><canvas class="in-brasa"></canvas><i class="in-linha"></i>
+<div class="in-marca"><div class="in-bate"><div class="in-corta"><img class="in-letras" src="/_blob/dd8fc8a9f6f6f9c89ad87c3bc829c699" alt=""></div><img class="in-script" src="/_blob/d7d13e5c998cfc312b025c2c6c2d0b03" alt=""><i class="in-ponta"></i><img class="in-base" src="/_blob/d7d13e5c998cfc312b025c2c6c2d0b03" alt=""><img class="in-pao" src="/_blob/d7d13e5c998cfc312b025c2c6c2d0b03" alt=""><img class="in-e1" src="/_blob/d7d13e5c998cfc312b025c2c6c2d0b03" alt=""><img class="in-e2" src="/_blob/d7d13e5c998cfc312b025c2c6c2d0b03" alt=""></div></div></div>
+<header style="position: sticky; top: 0; z-index: 40; background: #0B0908">
+<div class="wrap topo" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px">
+<a href="#topo" aria-label="Meu Chapa Burger, voltar ao início" style="display: flex; align-items: center; gap: 12px; color: #FAF7F2; text-decoration: none"><img class="in-cab" src="/_blob/701e20a6966dac1f826ca6dc0b8a5178" alt="Meu Chapa Burger" width="445" height="272" style="display: block; height: 66px; width: auto"></a>
+<nav class="so-desk" aria-label="Principal" style="display: flex; gap: 34px">
+<a class="lnk" href="#cardapio">Cardápio</a>
+<a class="lnk" href="#sobre">Sobre</a>
+<a class="lnk" href="#localizacao">Localização</a>
+<a class="lnk" href="#contato">Contato</a>
+</nav>
+<div style="display: flex; gap: 10px">
+<button type="button" class="btn" style="padding: 0 18px" onClick="{{ abre }}" aria-label="{{ rotuloPedido }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 2.5h12v15l-2.4-1.6L11.2 17.5 10 16l-1.2 1.5-2.4-1.6L4 17.5z"/><path d="M7 7h6M7 10.5h6"/></svg><span class="so-desk">Pedido</span><span style="min-width: 1.2em; text-align: center">{{ qtdTotal }}</span></button>
+<button type="button" class="btn sec so-mob" style="padding: 0 15px" onClick="{{ menu }}" aria-label="Menu" aria-expanded="{{ nav }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+</div>
+</div>
+<sc-if value="{{ nav }}" hint-placeholder-val="{{ false }}">
+<nav class="wrap so-mob" aria-label="Menu do celular" style="flex-direction: column; padding-block: 8px 24px">
+<a class="disp" style="font-size: 42px; padding: 12px 0; color: #FAF7F2; text-decoration: none" href="#cardapio" onClick="{{ fechaNav }}">Cardápio</a>
+<a class="disp" style="font-size: 42px; padding: 12px 0; color: #FAF7F2; text-decoration: none" href="#sobre" onClick="{{ fechaNav }}">Sobre</a>
+<a class="disp" style="font-size: 42px; padding: 12px 0; color: #FAF7F2; text-decoration: none" href="#localizacao" onClick="{{ fechaNav }}">Localização</a>
+<a class="disp" style="font-size: 42px; padding: 12px 0; color: #FAF7F2; text-decoration: none" href="#contato" onClick="{{ fechaNav }}">Contato</a>
+</nav>
+</sc-if>
+</header>
+
+<main>
+<section class="hero" aria-label="Início">
+<div class="palco"><img class="burger" src="/_blob/da5edde96895a147fe90713ef945d75d" alt="Hambúrguer duplo com queijo derretido, bacon e pão brioche sobre fundo preto" width="2048" height="1152" fetchpriority="high"></div>
+<div class="wrap" style="position: relative; width: 100%; padding-block: 40px 72px; display: flex; flex-direction: column; gap: 28px">
+<h1 class="disp" style="margin: 0; font-size: clamp(58px, 8.5vw, 160px); text-shadow: 0 2px 30px rgba(11, 9, 8, 0.7)"><span class="l">O sabor </span><span class="l" style="animation-delay: calc(var(--hero) + 0.08s)">que conquista </span><span class="l" style="animation-delay: calc(var(--hero) + 0.16s)">na primeira </span><span class="l" style="animation-delay: calc(var(--hero) + 0.24s)">mordida.</span></h1>
+<p class="l" style="margin: 0; max-width: 470px; font-size: 20px; line-height: 1.5; color: #EDE5DC; animation-delay: calc(var(--hero) + 0.34s)">Hambúrguer artesanal em Natal, feito para segurar com as duas mãos. Escolha o seu e mande o pedido direto no WhatsApp.</p>
+<div class="l" style="animation-delay: calc(var(--hero) + 0.42s)"><div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="btn" style="min-height: 60px; padding: 0 34px; font-size: 17px" href="#cardapio">VER CARDÁPIO</a>
+<button type="button" class="btn sec" style="min-height: 60px; padding: 0 34px; font-size: 17px" onClick="{{ abre }}">FAZER PEDIDO</button>
+</div></div>
+</div>
+<p class="cred" style="margin: 0; font-size: 13px; color: #C3B8AE">Mr. Big, em imagem ilustrativa criada por IA</p>
+</section>
+
+<section id="cardapio" class="wrap" style="padding-block: 96px 64px">
+<div class="rev" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
+<h2 class="disp" style="margin: 0; font-size: clamp(72px, 12vw, 176px)">Cardápio</h2>
+<p style="margin: 0; max-width: 400px; padding: 16px 18px; border-radius: 4px; background: #F5C117; color: #1A100A; font-size: 16px; line-height: 1.45"><strong>No cartão de crédito tem acréscimo de 5%.</strong> Aceitamos Visa, MasterCard, Elo e Hipercard.</p>
+</div>
+<div style="position: sticky; top: 80px; z-index: 30; margin: 28px calc(-1 * clamp(20px, 5vw, 64px)) 24px; padding-inline: clamp(20px, 5vw, 64px); background: #0B0908"><div class="chips" role="group" aria-label="Filtrar por categoria">
+<button type="button" class="chip" aria-pressed="{{ on.todos }}" onClick="{{ filtra.todos }}">Tudo</button>
+<button type="button" class="chip" aria-pressed="{{ on.hamburgueres }}" onClick="{{ filtra.hamburgueres }}">Hambúrgueres</button>
+<button type="button" class="chip" aria-pressed="{{ on.baguetes }}" onClick="{{ filtra.baguetes }}">Baguetes</button>
+<button type="button" class="chip" aria-pressed="{{ on.tradicionais }}" onClick="{{ filtra.tradicionais }}">Tradicionais</button>
+<button type="button" class="chip" aria-pressed="{{ on.fritas }}" onClick="{{ filtra.fritas }}">Fritas</button>
+<button type="button" class="chip" aria-pressed="{{ on.combos }}" onClick="{{ filtra.combos }}">Combos</button>
+<button type="button" class="chip" aria-pressed="{{ on.shakes }}" onClick="{{ filtra.shakes }}">Milk shakes</button>
+<button type="button" class="chip" aria-pressed="{{ on.acai }}" onClick="{{ filtra.acai }}">Açaí</button>
+<button type="button" class="chip" aria-pressed="{{ on.bebidas }}" onClick="{{ filtra.bebidas }}">Bebidas</button>
+<button type="button" class="chip" aria-pressed="{{ on.adicionais }}" onClick="{{ filtra.adicionais }}">Adicionais</button>
+</div></div>
+<sc-if value="{{ ver.hamburgueres }}" hint-placeholder-val="{{ true }}">
+<section class="cat cat-larga" aria-labelledby="t-hamburgueres">
+<h3 id="t-hamburgueres" class="disp" style="margin: 0; font-size: 50px">Hambúrgueres caseiros</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="cards fotos n8">
+<article class="card fotao" data-id="hamburgueres-1" data-extras="sal">
+<div class="foto"><img src="/_blob/a1f5670a505783af94c89eb48c8e1605" alt="Smash Duplo mordido, com duas carnes, cheddar derretido e cebola caramelizada" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 100%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Smash Duplo</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata, dois smash burgers de 60 g, duas fatias de cheddar, bacon, cebola caramelizada, molho barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto real da casa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 28,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="hamburgueres-2" data-extras="sal">
+<div class="foto"><img src="/_blob/dd32b2103612699a34f2e3358d1eaa3e" alt="Hambúrguer com ovo frito de gema mole (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Clássico</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata, hambúrguer de 100 g, cheddar, bacon, ovo, molho barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="hamburgueres-3" data-extras="sal">
+<div class="foto"><img src="/_blob/dbb9cf5c41d73652de3076b86d7148ad" alt="Hambúrguer com cheddar derretido, tomate e alface (imagem ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">X-Salada</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata, hambúrguer de 100 g, cheddar, tomate, alface, molho barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Imagem ilustrativa criada por IA</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 20,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="hamburgueres-4" data-extras="sal">
+<div class="foto"><img src="/_blob/d2be77307c1500a8ba19561c2fd25838" alt="Pão recheado com carne moída bem temperada e queijo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Mexicano</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata, hambúrguer de 100 g, mussarela, geleia de pimenta, chili (carne moída cremosa e bem temperada), barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 35,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="hamburgueres-5" data-extras="sal">
+<div class="foto"><img src="/_blob/7bb1743c1b80534a6a6692686b8d104e" alt="Hambúrguer com duas carnes, cheddar derretido e bacon (imagem ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Mr. Big</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata, duas carnes de 100 g, cheddar, bacon, barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Imagem ilustrativa criada por IA</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 35,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="hamburgueres-6" data-extras="sal">
+<div class="foto"><img src="/_blob/5295febfa45ab867dd49ea8392c99c39" alt="Pão redondo com bastante carne desfiada (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Cupinzeiro</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata com mussarela, carne de cupim desfiada, barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 36,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="hamburgueres-7" data-extras="sal">
+<div class="foto"><img src="/_blob/2ce66e3004c2f08b1e505c886b77decd" alt="Hambúrguer de frango empanado no pão brilhante (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Di Frango</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata, filés de frango empanados, requeijão, anéis de cebola, mostarda com mel e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="hamburgueres-8" data-extras="sal">
+<div class="foto"><img src="/_blob/bc971bcb2ea594482b5da171d2415558" alt="Hambúrguer aberto com cheddar derretido e ovo frito (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Insano</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão de batata, carne artesanal de 100 g, queijo cheddar, ovo, queijo coalho, cebola caramelizada, molho barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 28,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.baguetes }}" hint-placeholder-val="{{ true }}">
+<section class="cat" aria-labelledby="t-baguetes">
+<h3 id="t-baguetes" class="disp" style="margin: 0; font-size: 50px">Sanduíches no pão baguete</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="cards fotos n4">
+<article class="card fotao" data-id="baguetes-1" data-extras="sal">
+<div class="foto"><img src="/_blob/2e3ee1166ac9d59ee0af7acfb9c51422" alt="Pão de baguete com carne em tiras e queijo derretido (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Sertanejo</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão baguete, carne de sol com requeijão, tomate e cebola roxa, queijo coalho com mel, molho barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="baguetes-2" data-extras="sal">
+<div class="foto"><img src="/_blob/0e649b5e5832007b2757bcb83409206f" alt="Pão comprido recheado com pernil desfiado (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Pernil Suíno</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão baguete, pernil ao molho barbecue, mussarela, tomate, rúcula e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 28,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="baguetes-3" data-extras="sal">
+<div class="foto"><img src="/_blob/76c0d52ff8dbc08ddb05b49119ea5a88" alt="Linguiça grelhada no pão (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Dog na Chapa</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão baguete, linguiça defumada, mussarela, bacon, tomate, cebola roxa, molho barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="baguetes-4" data-extras="sal">
+<div class="foto"><img src="/_blob/9a25c9f2005b6a1c6e5c3f727a08afa5" alt="Espetinhos de frango grelhados (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Coração de Frango</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão baguete, coração de frango, tomate, cebola e queijo coalho, barbecue e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.tradicionais }}" hint-placeholder-val="{{ true }}">
+<section class="cat" aria-labelledby="t-tradicionais">
+<h3 id="t-tradicionais" class="disp" style="margin: 0; font-size: 50px">Sanduíches tradicionais</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="cards fotos n5">
+<article class="card fotao" data-id="tradicionais-1" data-extras="sal">
+<div class="foto"><img src="/_blob/eab987eebc57e21341a3c8918afa0f78" alt="Sanduíche alto com presunto, queijo, tomate e alface (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Bauru Especial</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão, hambúrguer, ovo, bacon, salsicha, presunto, mussarela, tomate, alface e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 20,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="tradicionais-2" data-extras="sal">
+<div class="foto"><img src="/_blob/df0237767b8787540f4517745f0782c3" alt="Pão tostado com frango em pedaços e queijo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">X-Frango</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão, hambúrguer, frango desfiado com requeijão, ovo, presunto, mussarela e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 20,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="tradicionais-3" data-extras="sal">
+<div class="foto"><img src="/_blob/95f724f58d5a65368f289b65a2341436" alt="Hambúrguer com alface, tomate e pão com gergelim (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Bauru</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão, hambúrguer, ovo, presunto, mussarela, tomate, alface e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 12,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="tradicionais-4" data-extras="sal">
+<div class="foto"><img src="/_blob/75e1de40cba03e48f6414089fa1ec8db" alt="Torradas douradas empilhadas no prato (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Torrada</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão, mussarela e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 6,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="tradicionais-5" data-extras="sal">
+<div class="foto"><img src="/_blob/53886a1b6c63e68e2b15dcfe064b0689" alt="Pão de forma tostado com presunto (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Misto Quente</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">Pão, presunto, mussarela e molho da casa.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 8,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.fritas }}" hint-placeholder-val="{{ true }}">
+<section class="cat" aria-labelledby="t-fritas">
+<h3 id="t-fritas" class="disp" style="margin: 0; font-size: 50px">Fritas</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="cards fotos n5">
+<article class="card fotao" data-id="fritas-1" data-extras="sal">
+<div class="foto"><img src="/_blob/a810aab1f78d005c9d9c71022bff828d" alt="Porção de batatas fritas douradas (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Batata P</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">150 g.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 17,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="fritas-2" data-extras="sal">
+<div class="foto"><img src="/_blob/81d8f973b8617254c7289dda3f39c29b" alt="Porção de batatas fritas crocantes (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Batata G</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">250 g.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 20,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="fritas-3" data-extras="sal">
+<div class="foto"><img src="/_blob/95ca69a2cd33a1a3ce79e078128550df" alt="Batatas fritas cobertas com cheddar e bacon (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Batata com cheddar e bacon</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">250 g.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="fritas-4" data-extras="sal">
+<div class="foto"><img src="/_blob/c46978beeeae3a08ab0df1ac4bff3e97" alt="Batatas fritas com linguiça e molho de queijo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Batata com cheddar e calabresa</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">250 g.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="fritas-5" data-extras="sal">
+<div class="foto"><img src="/_blob/940f152a84c25e926ac92141d89f0146" alt="Anéis de cebola empanados e fritos (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Anéis de cebola</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">150 g.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 17,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.combos }}" hint-placeholder-val="{{ true }}">
+<section class="cat cat-combos" aria-labelledby="t-combos">
+<h3 id="t-combos" class="disp" style="margin: 0; font-size: 50px">Combos</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="cards fotos n2">
+<article class="card fotao" data-id="combos-1" data-extras="sal">
+<div class="foto"><img src="/_blob/1111c177fec99911d28951cb68332477" alt="Hambúrguer com alface e tomate ao lado de batatas fritas (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Combo 1</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">1 X-Salada (hambúrguer artesanal de 100 g, cheddar, salada, barbecue e molho da casa), 1 Coca garrafinha de 250 ml e Batata P de 150 g.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 35,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="combos-2" data-extras="sal">
+<div class="foto"><img src="/_blob/b4dcf572e9baeb6a9b343cf0a0489703" alt="Dois pratos de hambúrguer com batatas fritas e refrigerante (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Combo 2</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">2 X-Saladas (hambúrguer artesanal de 100 g, cheddar, salada, barbecue e molho da casa), 1 refrigerante de 1 litro e Batata G de 250 g.</p>
+<label class="esc"><span>Refrigerante</span><select class="sel"><option value="Pepsi">Pepsi</option><option value="Guaraná">Guaraná</option></select></label>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 55,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.shakes }}" hint-placeholder-val="{{ true }}">
+<section class="cat" aria-labelledby="t-shakes">
+<h3 id="t-shakes" class="disp" style="margin: 0; font-size: 50px">Milk shakes</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="cards fotos n5">
+<article class="card fotao" data-id="shakes-1" data-extras="doce">
+<div class="foto"><img src="/_blob/fc9fb7df778483aaa79a59c7e52b35ec" alt="Milk shake com chantili e granulado de chocolate (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Milk shake de Ovomaltine</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 20,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="shakes-2" data-extras="doce">
+<div class="foto"><img src="/_blob/83d6d86e075283dab2272905ee02b476" alt="Copo de bebida cremosa cor-de-rosa com canudo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Milk shake de Morango</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 20,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="shakes-3" data-extras="doce">
+<div class="foto"><img src="/_blob/6c7d361bb72026fb0f721ce8c97a3d61" alt="Bebida gelada de café com gelo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Jackcoffe</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único. Whisky Jack Daniel’s e café. Contém álcool, só para maiores de 18 anos.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 25,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="shakes-4" data-extras="doce">
+<div class="foto"><img src="/_blob/f62923c4bca1130e389f84aa255acd1f" alt="Copo de café gelado com leite (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Shake Coffe</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único. Com café.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 20,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="shakes-5" data-extras="doce">
+<div class="foto"><img src="/_blob/c2ad031e2955a96acaa129dcaefa2107" alt="Milk shake com chantili e calda de chocolate (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Milk shake Waffles</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 22,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.acai }}" hint-placeholder-val="{{ true }}">
+<section class="cat" aria-labelledby="t-acai">
+<h3 id="t-acai" class="disp" style="margin: 0; font-size: 50px">Açaí</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; color: #CFC4BA">Acompanhamentos: <span data-extra="acai">leite condensado</span>, <span data-extra="acai">leite em pó</span>, <span data-extra="acai">farinha láctea</span>, <span data-extra="acai">confete</span>, <span data-extra="acai">granola</span> e <span data-extra="acai">jujuba</span>. Depois de adicionar, marque os seus na comanda.</p>
+<div class="cards fotos n2">
+<article class="card fotao" data-id="acai-1" data-extras="acai">
+<div class="foto"><img src="/_blob/de48ebed40a48899f2252790ff395868" alt="Tigela de açaí com leite em pó (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Açaí P</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">350 ml.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 15,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="acai-2" data-extras="acai">
+<div class="foto"><img src="/_blob/ec05655db2724e2eb968318ec19d1fcf" alt="Tigela de açaí com banana e granola (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Açaí G</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">500 ml.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 19,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.bebidas }}" hint-placeholder-val="{{ true }}">
+<section class="cat cat-larga" aria-labelledby="t-bebidas">
+<h3 id="t-bebidas" class="disp" style="margin: 0; font-size: 50px">Bebidas</h3>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="cards fotos n11">
+<article class="card fotao" data-id="bebidas-1" data-extras="">
+<div class="foto"><img src="/_blob/9c82589f6edc5916f98dd70a70fc2d10" alt="Copo de suco de laranja com canudo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Suco</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único. Escreva o sabor nas observações do pedido.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 8,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-2" data-extras="">
+<div class="foto"><img src="/_blob/56e6f710cb2633082490831ce44d73eb" alt="Copo de vitamina amarela cremosa (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Vitamina</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único. Escreva o sabor nas observações do pedido.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 9,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-3" data-extras="">
+<div class="foto"><img src="/_blob/eec6c0893132ff8618745b6cec311e2f" alt="Copo de suco amarelo com gelo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Suco especial</h4>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFC4BA">400 ml, tamanho único.</p>
+<label class="esc"><span>Sabor</span><select class="sel"><option value="Abacaxi com capim santo">Abacaxi com capim santo</option><option value="Abacaxi com hortelã">Abacaxi com hortelã</option></select></label>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 12,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-4" data-extras="">
+<div class="foto"><img src="/_blob/15a8676c2b6393f6a258917cdc5d1019" alt="Dois copos de chá com gelo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Chá gelado</h4>
+<label class="esc"><span>Sabor</span><select class="sel"><option value="Mate limão">Mate limão</option><option value="Capim santo com limão">Capim santo com limão</option></select></label>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 12,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-5" data-extras="">
+<div class="foto"><img src="/_blob/e1e439af2cff4774f1617ec3b5247ba1" alt="Garrafa de Guaraná Antarctica ao lado de um copo (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Refrigerante litro</h4>
+<label class="esc"><span>Sabor</span><select class="sel"><option value="Guaraná">Guaraná</option><option value="Pepsi">Pepsi</option></select></label>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 8,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-6" data-extras="">
+<div class="foto"><img src="/_blob/5c0170d704baedc8356678753dd8a2d8" alt="Garrafas de Coca-Cola de plástico (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Refrigerante litro Coca-Cola</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 10,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-7" data-extras="">
+<div class="foto"><img src="/_blob/efc3aeaafecaae9e685da2849c6553b5" alt="Lata de Coca-Cola com água espirrando (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Refrigerante lata</h4>
+<label class="esc"><span>Sabor</span><select class="sel"><option value="Coca">Coca</option><option value="Guaraná">Guaraná</option></select></label>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 6,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-8" data-extras="">
+<div class="foto"><img src="/_blob/d82230679acaed8b069b965a2d101952" alt="Garrafinha de vidro de Coca-Cola (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Coquinha</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 4,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-9" data-extras="">
+<div class="foto"><img src="/_blob/10845936f4b76cb4341d769c62c8f788" alt="Copo de água com gás, gelo e limão (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">H2O Limoneto</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 7,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-10" data-extras="">
+<div class="foto"><img src="/_blob/a4ab723b347be3588f82e8eadfeac7c6" alt="Garrafas de água (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Água mineral</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 2,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+<article class="card fotao" data-id="bebidas-11" data-extras="">
+<div class="foto"><img src="/_blob/cdd8ce6cc16858313869156dd970c9f7" alt="Garrafa de água com gotas (foto ilustrativa)" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%"></div>
+<div class="info">
+<h4 data-nome style="margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800">Água mineral com gás</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B9ADA2">Foto ilustrativa</p>
+<div class="compra"><p data-preco style="margin: 0; font-size: 22px; font-weight: 800; color: #F5C117; white-space: nowrap">R$ 3,00</p>
+<button type="button" class="btn add" onClick="{{ add }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg><span>Adicionar</span></button></div>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ ver.adicionais }}" hint-placeholder-val="{{ true }}">
+<section class="cat" aria-labelledby="t-adicionais">
+<h3 id="t-adicionais" class="disp" style="margin: 0; font-size: 50px">Adicionais</h3>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; max-width: 560px; color: #CFC4BA">Coloque o lanche no pedido e toque em Adicionais, dentro da comanda, para turbinar do seu jeito.</p>
+<ul class="lista">
+<li data-extra="sal"><span>Hambúrguer 100 g</span><i aria-hidden="true"></i><span>R$ 13,00</span></li>
+<li data-extra="sal"><span>Hambúrguer 60 g</span><i aria-hidden="true"></i><span>R$ 11,00</span></li>
+<li data-extra="sal"><span>Hambúrguer industrial</span><i aria-hidden="true"></i><span>R$ 6,00</span></li>
+<li data-extra="sal"><span>Cupim</span><i aria-hidden="true"></i><span>R$ 18,00</span></li>
+<li data-extra="sal"><span>Chili</span><i aria-hidden="true"></i><span>R$ 15,00</span></li>
+<li data-extra="sal"><span>Frango empanado 100 g</span><i aria-hidden="true"></i><span>R$ 12,00</span></li>
+<li data-extra="sal"><span>Linguiça fina</span><i aria-hidden="true"></i><span>R$ 7,00</span></li>
+<li data-extra="sal"><span>Linguiça calabresa</span><i aria-hidden="true"></i><span>R$ 7,00</span></li>
+<li data-extra="sal"><span>Frango desfiado</span><i aria-hidden="true"></i><span>R$ 7,00</span></li>
+<li data-extra="sal"><span>Carne de sol</span><i aria-hidden="true"></i><span>R$ 12,00</span></li>
+<li data-extra="sal"><span>Cheddar fatia</span><i aria-hidden="true"></i><span>R$ 3,00</span></li>
+<li data-extra="sal"><span>Creme cheddar</span><i aria-hidden="true"></i><span>R$ 7,00</span></li>
+<li data-extra="sal"><span>Molho</span><i aria-hidden="true"></i><span>R$ 2,00</span></li>
+<li data-extra="sal"><span>Mussarela</span><i aria-hidden="true"></i><span>R$ 3,00</span></li>
+<li data-extra="sal"><span>Queijo coalho</span><i aria-hidden="true"></i><span>R$ 4,00</span></li>
+<li data-extra="sal"><span>Presunto</span><i aria-hidden="true"></i><span>R$ 2,00</span></li>
+<li data-extra="sal"><span>Bacon</span><i aria-hidden="true"></i><span>R$ 4,00</span></li>
+<li data-extra="sal"><span>Bacon em cubos</span><i aria-hidden="true"></i><span>R$ 5,00</span></li>
+<li data-extra="sal"><span>Ovo</span><i aria-hidden="true"></i><span>R$ 3,00</span></li>
+<li data-extra="sal"><span>Cebola caramelizada</span><i aria-hidden="true"></i><span>R$ 4,00</span></li>
+<li data-extra="sal"><span>Salada</span><i aria-hidden="true"></i><span>R$ 3,00</span></li>
+<li data-extra="sal"><span>Salsicha</span><i aria-hidden="true"></i><span>R$ 3,00</span></li>
+<li data-extra="sal"><span>Anéis de cebola</span><i aria-hidden="true"></i><span>R$ 6,00</span></li>
+<li data-extra="doce"><span>Chantilly</span><i aria-hidden="true"></i><span>R$ 4,00</span></li>
+<li data-extra="doce"><span>Ovomaltine</span><i aria-hidden="true"></i><span>R$ 3,00</span></li>
+</ul>
+</div>
+</section>
+</sc-if>
+</section>
+
+<section id="sobre" style="background: #171110; padding-block: 104px">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px 72px; align-items: center">
+<div class="rev" style="display: flex; flex-direction: column; gap: 26px">
+<h2 class="disp" style="margin: 0; font-size: clamp(96px, 15vw, 212px); text-transform: lowercase; line-height: 0.8; padding-bottom: 0.14em">chapa</h2>
+<ol style="margin: 0; padding: 0 0 0 28px; display: flex; flex-direction: column; gap: 18px; font-size: 21px; line-height: 1.45">
+<li>Placa de aço bem quente. É onde o hambúrguer pega cor, crosta e cheiro.</li>
+<li>Amigo, parceiro, gente de casa. É como a gente chama quem chega com fome.</li>
+</ol>
+<p style="margin: 0; max-width: 520px; color: #D5CBC1">O Meu Chapa Burger é uma hamburgueria artesanal de Natal, Rio Grande do Norte. Você escolhe no cardápio, ajusta na comanda e combina a entrega ou a retirada pelo WhatsApp.</p>
+</div>
+<div class="rev" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="grid-column: 1 / -1"><img src="/_blob/a1f5670a505783af94c89eb48c8e1605" alt="Pessoa com a camiseta do Meu Chapa Burger segurando um hambúrguer mordido, com queijo derretido e cebola" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px"></div>
+</div>
+</div>
+<div class="wrap rev" style="margin-top: 88px; display: flex; flex-direction: column; gap: 28px">
+<h3 class="disp" style="margin: 0; font-size: clamp(44px, 5vw, 64px)">Por que o Meu Chapa</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px 56px; font-size: 20px; line-height: 1.45"><li style="padding-top: 16px; border-top: 3px solid #F5C117">Pão de batata em todos os hambúrgueres caseiros.</li><li style="padding-top: 16px; border-top: 3px solid #F5C117">Molho da casa em todos os sanduíches.</li><li style="padding-top: 16px; border-top: 3px solid #F5C117">Carne de sol, queijo coalho e cupim desfiado entre os recheios.</li></ul>
+</div>
+</section>
+
+<section id="localizacao" class="wrap" style="padding-block: 104px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px 64px; align-items: stretch">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<h2 class="disp" style="margin: 0; font-size: clamp(60px, 8vw, 112px)">Cola aqui, meu chapa</h2>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; color: #F5C117">Endereço</h3><p style="margin: 0; font-size: 20px">R. Nossa Sra. do Rosário, 167, Felipe Camarão<br>Natal, RN, 59072-220</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 17px; color: #F5C117">Horário de funcionamento</h3>
+<p style="margin: 0; font-size: 20px">Quarta a domingo, das 18h às 23h<br>Segunda e terça, fechado</p></div>
+<div id="contato" style="margin-top: -110px; padding-top: 110px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 17px; color: #F5C117">Contato</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 28px; font-size: 18px"><dt>Delivery</dt><dd style="margin: 0"><a href="tel:+5584981249396" style="color: #FAF7F2">(84) 98124-9396</a></dd><dt>Instagram</dt><dd style="margin: 0"><a href="https://www.instagram.com/meuchapaburger" target="_blank" rel="noopener noreferrer" style="color: #FAF7F2">@meuchapaburger</a></dd></dl></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><a class="btn" href="{{ waContato }}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17l1.1-3.6A7.3 7.3 0 1 1 7 16z"/><path d="M7.4 7.2c.2 2.9 2.4 5 5.3 5.3l.6-1.6-1.8-.9-.8.8c-.9-.4-1.5-1-1.9-1.9l.8-.8-.8-1.7z"/></svg>Chamar no WhatsApp</a><a class="btn sec" href="https://www.google.com/maps/search/?api=1&amp;query=Meu+Chapa+Burguer%2C+R.+Nossa+Sra.+do+Ros%C3%A1rio%2C+167%2C+Felipe+Camar%C3%A3o%2C+Natal+-+RN%2C+59072-220" target="_blank" rel="noopener noreferrer">Abrir no mapa</a></div>
+</div>
+<div class="rev" style="position: relative; min-height: 460px; border-radius: 6px; overflow: hidden; background: #1C1513">
+<svg role="img" aria-label="Desenho de mapa ilustrativo" viewBox="0 0 600 620" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="none" stroke="#3B2B25" stroke-width="9"><path d="M-20 90 640 40M-20 210 640 170M-20 330 640 300M-20 450 640 440M-20 560 640 580"/><path d="M70-20 40 660M190-20 170 660M420-20 440 660M540-20 570 660"/></g><path d="M-20 520C120 470 200 380 300 310S480 150 640 110" fill="none" stroke="#6A4A35" stroke-width="20"/><path d="M296-20 306 660" fill="none" stroke="#54392C" stroke-width="15"/><path d="M200 340h84v84h-90z" fill="#2B2A1B"/><circle cx="300" cy="306" r="64" fill="#D81E2C" opacity="0.22"/><path d="M300 330c-26-32-38-50-38-68a38 38 0 1 1 76 0c0 18-12 36-38 68z" fill="#D81E2C"/><circle cx="300" cy="262" r="14" fill="#FAF7F2"/></svg>
+<p style="position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 12px 16px; border-radius: 4px; background: #0B0908; font-size: 15px; text-wrap: balance">Desenho provisório. O mapa do Google entra aqui quando o site for ao ar.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="background: #A81220; color: #fff; padding-block: 56px 40px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<p class="disp" style="margin: 0; font-size: clamp(54px, 10.4vw, 186px); line-height: 0.82">Meu Chapa Burger</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; font-size: 16px"><p style="margin: 0; padding: 10px 0">R. Nossa Sra. do Rosário, 167, Felipe Camarão, Natal<br>Quarta a domingo, das 18h às 23h</p><nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 6px 28px"><a href="#cardapio" style="color: #fff; padding: 10px 0">Cardápio</a><a href="#sobre" style="color: #fff; padding: 10px 0">Sobre</a><a href="#localizacao" style="color: #fff; padding: 10px 0">Localização</a><a href="{{ waContato }}" target="_blank" rel="noopener noreferrer" style="color: #fff; padding: 10px 0">WhatsApp</a></nav></div>
+<details class="creditos"><summary>Créditos das fotos ilustrativas</summary>
+<p style="margin: 0 0 14px; max-width: 760px">As fotos marcadas como “Foto ilustrativa” não são dos lanches da casa. Elas foram feitas pelos fotógrafos abaixo e usadas sob a licença <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, com recorte e ajuste de cor.</p>
+<ul>
+<li>Clássico: <a href="https://www.flickr.com/photos/arndog/3046754988" target="_blank" rel="noopener noreferrer">Hamburger</a>, de Arnold Gatilao</li>
+<li>Di Frango: <a href="https://www.flickr.com/photos/ridwan326/14225506212" target="_blank" rel="noopener noreferrer">Southern Fried Chicken Burger #lategram</a>, de Ridwan Jaafar</li>
+<li>Insano: <a href="https://www.flickr.com/photos/jimg944/16411294037" target="_blank" rel="noopener noreferrer">Royal Red Robin Burger, Red Robin</a>, de Jim G</li>
+<li>Mexicano: <a href="https://www.flickr.com/photos/jeffreyww/5768490835" target="_blank" rel="noopener noreferrer">Mmm... sloppy joe with pickled peppers</a>, de jeffreyw</li>
+<li>Cupinzeiro: <a href="https://www.flickr.com/photos/lafoodie/15425817543" target="_blank" rel="noopener noreferrer">Irish channel shredded roast #beef #sandwich from Little…</a>, de L.A. Foodie</li>
+<li>Sertanejo: <a href="https://www.flickr.com/photos/symic/10712305353/" target="_blank" rel="noopener noreferrer">DualP012</a>, de Andres Rodriguez</li>
+<li>Pernil Suíno: <a href="https://www.flickr.com/photos/jeffreyww/9076390277/" target="_blank" rel="noopener noreferrer">Mmm... smoked pork</a>, de jeffreyw</li>
+<li>Dog na Chapa: <a href="https://www.flickr.com/photos/mstharpe/4016015784" target="_blank" rel="noopener noreferrer">Hot Dog, Romar Bowling Lanes</a>, de Ms. Tharpe</li>
+<li>Bauru Especial: <a href="https://www.flickr.com/photos/mjhoy/3029475219" target="_blank" rel="noopener noreferrer">massive sandwich</a>, de Michael Hoy</li>
+<li>Bauru: <a href="https://www.flickr.com/photos/chichacha/2323760575" target="_blank" rel="noopener noreferrer">Here&#x27;s another shot of Hamburger!</a>, de chichacha</li>
+<li>X-Frango: <a href="https://www.flickr.com/photos/shoshanah/3516362002/" target="_blank" rel="noopener noreferrer">Camille&#x27;s Napa Valley Chicken Panini</a>, de Shoshanah</li>
+<li>Torrada: <a href="https://www.flickr.com/photos/goosmurf/3107618662" target="_blank" rel="noopener noreferrer">Siew Kiap @ Toast Box</a>, de Yun Huang Yong</li>
+<li>Misto Quente: <a href="https://www.flickr.com/photos/slippyd/8260022081" target="_blank" rel="noopener noreferrer">Breakfast</a>, de Slipp D. Thompson</li>
+<li>Batata P: <a href="https://www.flickr.com/photos/clotee_allochuku/13905072906" target="_blank" rel="noopener noreferrer">Mimi&#x27;s Cafe Fries</a>, de Clotee Allochuku</li>
+<li>Batata G: <a href="https://www.flickr.com/photos/ammichaels/12419039435" target="_blank" rel="noopener noreferrer">Beef tallow French fries</a>, de cheeseslave</li>
+<li>Batata com cheddar e bacon: <a href="https://www.flickr.com/photos/asburgess/15838705283" target="_blank" rel="noopener noreferrer">IMG_0741</a>, de Andy Burgess</li>
+<li>Batata com cheddar e calabresa: <a href="https://www.flickr.com/photos/waferboard/4687505403" target="_blank" rel="noopener noreferrer">Furioso presentation</a>, de waferboard</li>
+<li>Anéis de cebola: <a href="https://www.flickr.com/photos/stevendepolo/5636211077" target="_blank" rel="noopener noreferrer">Fried Onion Rings Fat Boy Burgers Food Macro April 13, 20112</a>, de Steven Depolo</li>
+<li>Combo 1: <a href="https://www.flickr.com/photos/ultrakml/12167200084" target="_blank" rel="noopener noreferrer">Wagyu burger and fries at Speakeasy Kitchen in South Yarra</a>, de Katherine Lim</li>
+<li>Combo 2: <a href="https://www.flickr.com/photos/faulit/11443219753" target="_blank" rel="noopener noreferrer">Fat Mikes mit Pommes im Krokodil Rottenburg</a>, de faulit</li>
+<li>Milk shake de Ovomaltine: <a href="https://www.flickr.com/photos/viverasiregar/17168829917" target="_blank" rel="noopener noreferrer">Es krim #@jepretandshare #justglace #viverasiregar…</a>, de Vivera Siregar</li>
+<li>Milk shake de Morango: <a href="https://www.flickr.com/photos/ilove9and23/9067058081" target="_blank" rel="noopener noreferrer">Strawberry Banana Smoothie | June 17 2013</a>, de Debbie Tingzon</li>
+<li>Jackcoffe: <a href="https://www.flickr.com/photos/27673266@N05/14552692080/" target="_blank" rel="noopener noreferrer">P1100087</a>, de rrei320</li>
+<li>Shake Coffe: <a href="https://www.flickr.com/photos/shisho_1975/5726117746" target="_blank" rel="noopener noreferrer">[スタバ]祝!ForHereグラス!キャラマキをライトアイス,エキストラミルクで!敢えてのカスタムでハードルを少し上げるw…</a>, de shinji_w</li>
+<li>Milk shake Waffles: <a href="https://www.flickr.com/photos/montage_man/4113933662" target="_blank" rel="noopener noreferrer">Candy Cane Joe Joe Milkshake</a>, de @joefoodie</li>
+<li>Açaí P: <a href="https://www.flickr.com/photos/lgmiguez/8414858249" target="_blank" rel="noopener noreferrer">Delicia!! Esperando diminuir o transito pra subir a serra!!!</a>, de Luiz Gustavo Miguez</li>
+<li>Açaí G: <a href="https://www.flickr.com/photos/markhillary/19527583200" target="_blank" rel="noopener noreferrer">Cafe da manhã #acai #cafedamanha #cafe #padaria #saopaulo</a>, de Mark Hillary</li>
+<li>Suco: <a href="https://www.flickr.com/photos/dbgg1979/4034890388" target="_blank" rel="noopener noreferrer">IMG_7058</a>, de dbgg1979</li>
+<li>Vitamina: <a href="https://www.flickr.com/photos/vscript/8966672053" target="_blank" rel="noopener noreferrer">Vivid (Home-made) Mango smoothie</a>, de Vee Satayamas</li>
+<li>Suco especial: <a href="https://www.flickr.com/photos/clemson/213935792" target="_blank" rel="noopener noreferrer">Sugar Cane Juice</a>, de Clemson</li>
+<li>Chá gelado: <a href="https://www.flickr.com/photos/roel_van_deursen/14972593323" target="_blank" rel="noopener noreferrer">Hotel Tamarijn - Zonsonderang - Cocktails / Aruba</a>, de Roel van Deursen - Spijkenisse / Nissewaard - Nederland</li>
+<li>Coração de Frango: <a href="https://www.flickr.com/photos/128804849@N05/16167883216" target="_blank" rel="noopener noreferrer">Yakitori from Nonbei Yokocho, Shibuya</a>, de Andy Yeo</li>
+<li>Refrigerante litro: <a href="https://www.flickr.com/photos/london/3637208596" target="_blank" rel="noopener noreferrer">Guarana</a>, de Jon Rawlinson</li>
+<li>Refrigerante litro Coca-Cola: <a href="https://www.flickr.com/photos/jeepersmedia/14811630368" target="_blank" rel="noopener noreferrer">Coca Cola Nascar Ticket Promotion. At Walmart 8/2014 by Mike…</a>, de Mike Mozart</li>
+<li>Refrigerante lata: <a href="https://www.flickr.com/photos/crysisrubel/19089684995" target="_blank" rel="noopener noreferrer">Coca-Cola</a>, de Crysis Rubel</li>
+<li>Coquinha: <a href="https://www.flickr.com/photos/bikeman04/6226496786" target="_blank" rel="noopener noreferrer">Coca Cola nature morte</a>, de Gerry Lauzon</li>
+<li>H2O Limoneto: <a href="https://www.flickr.com/photos/104419843@N02/15352047421/" target="_blank" rel="noopener noreferrer">149/365</a>, de David D</li>
+<li>Água mineral: <a href="https://www.flickr.com/photos/stevendepolo/5233546650" target="_blank" rel="noopener noreferrer">Bottled Water Macros December 02, 20106</a>, de Steven Depolo</li>
+<li>Água mineral com gás: <a href="https://www.flickr.com/photos/calliope/7985698964" target="_blank" rel="noopener noreferrer">water bottle</a>, de liz west</li>
+</ul></details>
+</div>
+</footer>
+
+<sc-if value="{{ barra }}" hint-placeholder-val="{{ false }}">
+<div class="so-mob" style="position: fixed; z-index: 45; left: 12px; right: 12px; bottom: 12px"><button type="button" class="btn" style="width: 100%; min-height: 58px; justify-content: space-between; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6)" onClick="{{ abre }}"><span>{{ rotuloBarra }}</span><span>{{ total }}</span></button></div>
+</sc-if>
+<p aria-live="polite" style="position: fixed; z-index: 50; left: 16px; right: 16px; bottom: 84px; margin: 0; text-align: center; pointer-events: none"><sc-if value="{{ aviso }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; padding: 12px 20px; border-radius: 4px; background: #F5C117; color: #1A100A; font-size: 15px; font-weight: 700; animation: sobe 0.3s both">{{ aviso }}</span></sc-if></p>
+
+<sc-if value="{{ aberto }}" hint-placeholder-val="{{ false }}">
+<button type="button" tabindex="-1" aria-label="Fechar comanda" onClick="{{ fecha }}" style="position: fixed; inset: 0; z-index: 55; width: 100%; border: 0; background: rgba(0, 0, 0, 0.72); cursor: pointer"></button>
+<aside class="comanda" role="dialog" aria-modal="true" aria-labelledby="t-comanda" ref="{{ refComanda }}" onKeyDown="{{ teclas }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 2px dashed #141110"><h2 id="t-comanda" class="disp" style="margin: 0; font-family: Archivo, Arial, sans-serif; font-size: 46px">Sua comanda</h2><button type="button" class="qtd" onClick="{{ fecha }}" aria-label="Fechar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display: block; margin: auto"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+<sc-if value="{{ vazio }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 36px 0 32px; display: flex; flex-direction: column; gap: 20px"><p style="margin: 0; font-size: 16px">Nada por aqui ainda. Escolha um lanche no cardápio e ele aparece nesta comanda.</p><a class="btn" href="#cardapio" onClick="{{ fecha }}" style="font-family: Archivo, Arial, sans-serif">Ver cardápio</a></div>
+</sc-if>
+<sc-if value="{{ cheio }}" hint-placeholder-val="{{ false }}">
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ itens }}" as="i" hint-placeholder-count="1">
+<li style="padding: 16px 0; border-bottom: 1px dashed #8A8077; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 600"><span>{{ i.nome }}</span><span style="white-space: nowrap">{{ i.soma }}</span></div><div style="display: flex; align-items: center; gap: 8px"><button type="button" class="qtd" onClick="{{ i.menos }}" aria-label="{{ i.lMenos }}">−</button><span style="min-width: 32px; text-align: center; font-size: 17px; font-weight: 600">{{ i.q }}</span><button type="button" class="qtd" onClick="{{ i.mais }}" aria-label="{{ i.lMais }}">+</button><button type="button" onClick="{{ i.tira }}" aria-label="{{ i.lTira }}" style="margin-left: auto; min-height: 44px; border: 0; background: transparent; color: #A81220; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer">Remover</button></div>
+<sc-if value="{{ i.temExtras }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><sc-if value="{{ i.exTexto }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px">+ {{ i.exTexto }}</p></sc-if><button type="button" class="txt" style="align-self: flex-start" aria-expanded="{{ i.exAberto }}" onClick="{{ i.abreEx }}">{{ i.exRotulo }}</button>
+<sc-if value="{{ i.exAberto }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ i.opcoes }}" as="x" hint-placeholder-count="2"><button type="button" class="ex" aria-pressed="{{ x.on }}" onClick="{{ x.troca }}"><span>{{ x.nome }}</span><span style="white-space: nowrap">{{ x.valor }}</span></button></sc-for></div></sc-if></div></sc-if></li>
+</sc-for>
+</ul>
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 18px; font-size: 15px">
+<div role="group" aria-label="Como você quer receber" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" class="via" aria-pressed="{{ entrega }}" onClick="{{ viaEntrega }}">Entrega</button><button type="button" class="via" aria-pressed="{{ retirada }}" onClick="{{ viaRetirada }}">Retirada</button></div>
+<label style="display: flex; flex-direction: column; gap: 6px">Seu nome<input class="campo" type="text" autocomplete="name" maxlength="60" value="{{ nome }}" onChange="{{ setNome }}"></label>
+<sc-if value="{{ entrega }}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px">Endereço de entrega<input class="campo" type="text" autocomplete="street-address" maxlength="160" value="{{ endereco }}" onChange="{{ setEndereco }}"></label></sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px">Observações do pedido<textarea class="campo" rows="2" maxlength="300" placeholder="Ex.: sem cebola, troco para 50" value="{{ obs }}" onChange="{{ setObs }}" style="resize: vertical"></textarea></label>
+<div role="group" aria-label="Forma de pagamento" style="display: flex; flex-direction: column; gap: 6px"><span>Pagamento</span><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" class="via" aria-pressed="{{ credito }}" onClick="{{ pagCredito }}">Crédito (+5%)</button><button type="button" class="via" aria-pressed="{{ outra }}" onClick="{{ pagOutra }}">Outra forma</button></div></div>
+<dl style="margin: 0; padding-top: 14px; border-top: 2px dashed #141110; display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 6px 16px; font-size: 16px"><dt>Subtotal</dt><dd style="margin: 0; text-align: right">{{ subtotal }}</dd><sc-if value="{{ credito }}" hint-placeholder-val="{{ false }}"><dt>Crédito, 5%</dt><dd style="margin: 0; text-align: right">{{ taxa }}</dd></sc-if><sc-if value="{{ entrega }}" hint-placeholder-val="{{ true }}"><dt>Entrega</dt><dd style="margin: 0">a combinar</dd></sc-if></dl>
+<div style="position: sticky; bottom: 0; margin-inline: -6px; padding: 12px 6px 20px; background: #FBF8F2; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 24px; line-height: 1.2; font-weight: 600"><span>Total</span><span>{{ total }}</span></p>
+<sc-if value="{{ erro }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 10px 12px; border-radius: 3px; background: #A81220; color: #fff">{{ erro }}</p></sc-if>
+<a class="btn" style="min-height: 58px; font-family: Archivo, Arial, sans-serif" href="{{ waPedido }}" target="_blank" rel="noopener noreferrer" onClick="{{ envia }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17l1.1-3.6A7.3 7.3 0 1 1 7 16z"/><path d="M7.4 7.2c.2 2.9 2.4 5 5.3 5.3l.6-1.6-1.8-.9-.8.8c-.9-.4-1.5-1-1.9-1.9l.8-.8-.8-1.7z"/></svg>Finalizar pelo WhatsApp</a>
+<p style="margin: 0; text-align: center; font-size: 14px; line-height: 1.4; text-wrap: balance">Atendemos de quarta a domingo, das&nbsp;18h&nbsp;às&nbsp;23h.</p>
+</div>
+<sc-if value="{{ semNumero }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding-bottom: 24px; font-size: 13px; line-height: 1.5; color: #5A5149">O número oficial ainda não foi cadastrado. Por enquanto o WhatsApp abre com o pedido pronto e pede para escolher o contato.</p></sc-if>
+</div>
+</sc-if>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"whatsapp": {"editor": "text", "default": "5584981249396", "section": "WhatsApp oficial (55 + DDD + número)"}, "$preview": {"width": 1360, "height": 8000}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { cart: [], aberto: false, nav: false, cat: 'todos', modo: 'entrega', nome: '', endereco: '', obs: '', erro: '', aviso: '', pag: 'outra', ex: '', seq: 1 };
+this.extras = {};
+this.refRaiz = (el) => { if (el) { this.raiz = el; this.lerExtras(); } };
+this.refIntro = (el) => { if (el && el !== this.introEl) { this.introEl = el; this.abertura(el); } };
+this.refComanda = (el) => { if (el && el !== this.painel) { this.painel = el; const b = el.querySelector('button'); if (b) b.focus({ preventScroll: true }); } if (!el) this.painel = null; };
+this.add = (e) => {
+this.lerExtras();
+const c = e.currentTarget.closest('article');
+const op = c.querySelector('select');
+const nome = c.querySelector('[data-nome]').textContent.trim() + (op ? ' (' + op.value + ')' : '');
+const base = c.getAttribute('data-id') + (op ? ':' + op.value : '');
+const grupo = c.getAttribute('data-extras') || '';
+const preco = this.cent(c.querySelector('[data-preco]').textContent);
+this.setState((s) => {
+const igual = s.cart.find((i) => i.base === base && !i.ex.length);
+return { cart: igual ? s.cart.map((i) => i === igual ? { ...i, nome, preco, q: i.q + 1 } : i) : [...s.cart, { id: base + '#' + s.seq, base, nome, preco, grupo, q: 1, ex: [] }], seq: s.seq + 1, aviso: nome + ' na comanda', erro: '' };
+});
+clearTimeout(this.t);
+this.t = setTimeout(() => this.setState({ aviso: '' }), 2200);
+};
+this.trocaExtra = (id, x) => this.setState((s) => ({ cart: s.cart.map((i) => i.id !== id ? i : { ...i, ex: i.ex.some((a) => a.nome === x.nome) ? i.ex.filter((a) => a.nome !== x.nome) : [...i.ex, x] }) }));
+this.muda = (id, d) => this.setState((s) => ({ cart: s.cart.map((i) => i.id === id ? { ...i, q: i.q + d } : i).filter((i) => i.q > 0) }));
+this.abre = (e) => { this.volta = e && e.currentTarget; this.setState({ aberto: true, nav: false, aviso: '' }); };
+this.fecha = () => { this.setState({ aberto: false, erro: '' }); if (this.volta && this.volta.focus) this.volta.focus({ preventScroll: true }); };
+this.teclas = (e) => {
+if (e.key === 'Escape') { e.stopPropagation(); this.fecha(); return; }
+if (e.key !== 'Tab' || !this.painel) return;
+const f = [...this.painel.querySelectorAll('button, a[href], input, textarea')];
+const a = document.activeElement;
+if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+};
+this.envia = (e) => {
+const s = this.state;
+const falta = !s.nome.trim() ? 'Escreva seu nome para a gente saber de quem é o pedido.' : s.modo === 'entrega' && !s.endereco.trim() ? 'Escreva o endereço de entrega ou escolha retirada.' : '';
+if (falta) e.preventDefault();
+this.setState({ erro: falta });
+};
+}
+cent(t) { const v = parseFloat(String(t).replace(/[^\d,]/g, '').replace(',', '.')); return isNaN(v) ? 0 : Math.round(v * 100); }
+lerExtras() {
+if (!this.raiz) return;
+const g = {};
+this.raiz.querySelectorAll('[data-extra]').forEach((el) => {
+const p = el.querySelectorAll('span');
+const x = p.length > 1 ? { nome: p[0].textContent.trim(), preco: this.cent(p[1].textContent) } : { nome: el.textContent.trim(), preco: 0 };
+(g[el.getAttribute('data-extra')] ||= []).push(x);
+});
+this.extras = { ...this.extras, ...g };
+}
+soma(i) { return (i.preco + i.ex.reduce((a, x) => a + x.preco, 0)) * i.q; }
+componentWillUnmount() { clearTimeout(this.t); if (this.fimIntro) this.fimIntro(); }
+// Abertura: a sequência é toda em CSS. Aqui ficam as brasas, o pouso do logotipo no cabeçalho, a espera da foto e o toque para pular.
+abertura(el) {
+if (!document.getAnimations || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const SAI = 1950, FIM = 2800;
+const casa = el.parentElement, marca = el.querySelector('.in-marca'), logo = casa.querySelector('header img'), foto = casa.querySelector('.burger'), tela = el.querySelector('canvas');
+let visto = 0;
+const limite = Date.now() + 9000;
+const relogio = () => { const a = el.getAnimations()[0]; if (a) visto = Number(a.currentTime) || 0; return a ? visto : visto > SAI || Date.now() > limite ? FIM : visto; };
+const partes = () => document.getAnimations().filter((a) => { const t = a.effect && a.effect.target; return t && a.timeline === document.timeline && t.closest('.intro, .hero, .in-cab'); });
+const mede = () => {
+const a = marca.getBoundingClientRect(), b = logo.getBoundingClientRect();
+if (!a.width || !b.width) return;
+const voo = marca.getAnimations()[0];
+if (voo) voo.effect.setKeyframes([{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.76,0,.24,1)' }, { transform: 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top + b.height / 2 - a.top - a.height / 2) + 'px) scale(' + b.width / a.width + ')', opacity: 1 }]);
+};
+let quadro = 0, espera = 0, antes = 0, passou = false, parada = false, medido = false, bateu = false, abriu = false;
+const segue = () => { if (parada) { parada = false; clearTimeout(espera); partes().forEach((a) => { if (a.playState === 'paused') a.play(); }); } };
+const pula = () => { if (relogio() >= SAI) return; passou = true; mede(); medido = true; segue(); partes().forEach((a) => { if (Number(a.currentTime) < SAI) a.currentTime = SAI; }); };
+const eventos = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+eventos.forEach((n) => window.addEventListener(n, pula, { passive: true }));
+this.fimIntro = () => { cancelAnimationFrame(quadro); clearTimeout(espera); eventos.forEach((n) => window.removeEventListener(n, pula)); this.fimIntro = null; };
+const d = Math.min(window.devicePixelRatio || 1, 1.5), x = tela.getContext('2d');
+let r = null, chao = 0, meia = 0, janela = '';
+const ajusta = () => { const j = window.innerWidth + 'x' + window.innerHeight; if (j === janela) return; janela = j; r = { width: tela.offsetWidth, height: tela.offsetHeight }; chao = r.height - 40; meia = Math.min(270, r.width * 0.42); tela.width = Math.round(r.width * d); tela.height = Math.round(r.height * d); x.scale(d, d); x.globalCompositeOperation = 'lighter'; };
+ajusta();
+const luz = document.createElement('canvas'); luz.width = luz.height = 48;
+const g = luz.getContext('2d'), cor = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+cor.addColorStop(0, '#FFF6DF'); cor.addColorStop(0.18, '#FFC45A'); cor.addColorStop(0.45, 'rgba(255,106,26,0.45)'); cor.addColorStop(1, 'rgba(216,30,44,0)');
+g.fillStyle = cor; g.fillRect(0, 0, 48, 48);
+const brasas = [];
+const solta = (n, largura, forca) => { for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1; brasas.push({ x: r.width / 2 + u * largura, y: chao, vx: u * forca * 0.35 + (Math.random() - 0.5) * 40, vy: -(50 + Math.random() * forca), t: 0, v: 0.55 + Math.random() * 0.95, s: 2 + Math.random() * 4.4, f: Math.random() * 6.3 }); } };
+const pinta = (agora) => {
+const t = relogio(), dt = Math.min(0.05, antes ? (agora - antes) / 1000 : 0.016); antes = agora;
+if (t >= FIM) { this.fimIntro(); return; }
+ajusta();
+if (t > 250 && t < SAI && Math.random() < dt * 60) solta(2, meia * Math.min(1, t / 600), 190);
+if (!bateu && t > 1380) { bateu = true; if (!passou) solta(42, meia * 0.8, 430); }
+if (!medido && t > SAI - 130) { medido = true; mede(); }
+if (!passou && !parada && t > SAI - 40 && foto && !foto.complete) { passou = parada = true; partes().forEach((a) => a.pause()); foto.addEventListener('load', segue, { once: true }); foto.addEventListener('error', segue, { once: true }); espera = setTimeout(segue, 2500); }
+if (!abriu && t > SAI + 30) { abriu = true; solta(46, r.width * 0.5, 330); }
+x.clearRect(0, 0, r.width, r.height);
+for (let i = brasas.length - 1; i >= 0; i--) {
+const p = brasas[i]; p.t += dt; const k = p.t / p.v;
+if (k >= 1) { brasas.splice(i, 1); continue; }
+p.vy *= 1 - 0.9 * dt; p.x += (p.vx + Math.sin(p.t * 5 + p.f) * 26) * dt; p.y += p.vy * dt;
+const l = p.s * (1 - k * 0.55); x.globalAlpha = (1 - k) * (0.75 + 0.25 * Math.sin(p.t * 22 + p.f));
+x.drawImage(luz, p.x - l * 1.6, p.y - l * 2.3, l * 3.2, l * 4.6);
+}
+quadro = requestAnimationFrame(pinta);
+};
+quadro = requestAnimationFrame(pinta);
+}
+real(c) { return 'R$ ' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+mensagem(sub, taxa, total) {
+const s = this.state;
+const l = ['*NOVO PEDIDO | Meu Chapa Burger*', '', '*Cliente:* ' + s.nome.trim()];
+l.push(s.modo === 'entrega' ? '*Entrega em:* ' + s.endereco.trim() : '*Retirada no balcão*');
+l.push('', '*Itens*');
+s.cart.forEach((i) => { l.push(i.q + 'x ' + i.nome + ' - ' + this.real(this.soma(i))); if (i.ex.length) l.push('   + ' + i.ex.map((x) => x.nome).join(', ')); });
+l.push('', 'Subtotal: ' + this.real(sub));
+if (taxa) l.push('Acréscimo no crédito (5%): ' + this.real(taxa));
+if (s.modo === 'entrega') l.push('Taxa de entrega: a combinar');
+l.push('*Total: ' + this.real(total) + '*', '', '*Pagamento:* ' + (s.pag === 'credito' ? 'cartão de crédito' : 'outra forma, a combinar'));
+if (s.obs.trim()) l.push('', '*Observações:* ' + s.obs.trim());
+return l.join('\n');
+}
+renderVals() {
+const s = this.state;
+const fone = String(this.props.whatsapp ?? '').replace(/\D/g, '');
+const wa = 'https://wa.me/' + fone + '?text=';
+const n = s.cart.reduce((a, i) => a + i.q, 0);
+const sub = s.cart.reduce((a, i) => a + this.soma(i), 0);
+const taxa = s.pag === 'credito' ? Math.round(sub * 0.05) : 0;
+const total = sub + taxa;
+const cats = ["todos", "hamburgueres", "baguetes", "tradicionais", "fritas", "combos", "shakes", "acai", "bebidas", "adicionais"];
+const on = {}, ver = {}, filtra = {};
+cats.forEach((c) => { on[c] = s.cat === c; ver[c] = s.cat === 'todos' || s.cat === c; filtra[c] = () => this.setState({ cat: c }); });
+const campo = (k) => (e) => this.setState({ [k]: e.target.value, erro: '' });
+return {
+on, ver, filtra, add: this.add, abre: this.abre, fecha: this.fecha, teclas: this.teclas, envia: this.envia, refComanda: this.refComanda, refRaiz: this.refRaiz, refIntro: this.refIntro, subtotal: this.real(sub), taxa: this.real(taxa), credito: s.pag === 'credito', outra: s.pag !== 'credito', pagCredito: () => this.setState({ pag: 'credito' }), pagOutra: () => this.setState({ pag: 'outra' }),
+nav: s.nav, menu: () => this.setState({ nav: !s.nav }), fechaNav: () => this.setState({ nav: false }),
+aberto: s.aberto, aviso: s.aviso, erro: s.erro, vazio: n === 0, cheio: n > 0, barra: n > 0 && !s.aberto,
+qtdTotal: n, total: this.real(total), rotuloPedido: 'Abrir pedido, ' + n + (n === 1 ? ' item' : ' itens'), rotuloBarra: 'Ver pedido (' + n + ')',
+itens: s.cart.map((i) => {
+const lista = [...(this.extras[i.grupo] || []), ...(i.grupo === 'acai' ? this.extras.doce || [] : [])];
+const r = i.grupo === 'acai' ? 'acompanhamentos' : 'adicionais';
+return { ...i, soma: this.real(this.soma(i)), mais: () => this.muda(i.id, 1), menos: () => this.muda(i.id, -1), tira: () => this.muda(i.id, -i.q), lMais: 'Mais um ' + i.nome, lMenos: 'Menos um ' + i.nome, lTira: 'Remover ' + i.nome,
+temExtras: lista.length > 0, exTexto: i.ex.map((x) => x.nome).join(', '), exAberto: s.ex === i.id, exRotulo: s.ex === i.id ? 'Fechar ' + r : i.ex.length ? 'Mudar ' + r : 'Escolher ' + r, abreEx: () => this.setState({ ex: s.ex === i.id ? '' : i.id }),
+opcoes: lista.map((x) => ({ nome: x.nome, valor: x.preco ? this.real(x.preco).replace('R$ ', '') : '', on: i.ex.some((a) => a.nome === x.nome), troca: () => this.trocaExtra(i.id, x) })) };
+}),
+entrega: s.modo === 'entrega', retirada: s.modo === 'retirada', viaEntrega: () => this.setState({ modo: 'entrega', erro: '' }), viaRetirada: () => this.setState({ modo: 'retirada', erro: '' }),
+nome: s.nome, endereco: s.endereco, obs: s.obs, setNome: campo('nome'), setEndereco: campo('endereco'), setObs: campo('obs'),
+semNumero: !fone, waContato: wa + encodeURIComponent('Oi, meu chapa! Quero fazer um pedido.'), waPedido: wa + encodeURIComponent(this.mensagem(sub, taxa, total))
+};
+}
+}
+</script>
+</body>
+</html>

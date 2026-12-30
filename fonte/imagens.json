@@ -1,0 +1,321 @@
+{
+"da5edde96895a147fe90713ef945d75d": {
+"n": "abertura",
+"w": [
+1024,
+2048
+]
+},
+"701e20a6966dac1f826ca6dc0b8a5178": {
+"n": "logo",
+"w": [
+445
+]
+},
+"d7d13e5c998cfc312b025c2c6c2d0b03": {
+"n": "logo-grande",
+"w": [
+890
+]
+},
+"dd8fc8a9f6f6f9c89ad87c3bc829c699": {
+"n": "logo-letras",
+"w": [
+890
+]
+},
+"a1f5670a505783af94c89eb48c8e1605": {
+"n": "smash-duplo",
+"w": [
+480,
+512
+]
+},
+"dd32b2103612699a34f2e3358d1eaa3e": {
+"n": "classico",
+"w": [
+480,
+800
+]
+},
+"dbb9cf5c41d73652de3076b86d7148ad": {
+"n": "x-salada",
+"w": [
+480,
+800
+]
+},
+"d2be77307c1500a8ba19561c2fd25838": {
+"n": "mexicano",
+"w": [
+480,
+800
+]
+},
+"7bb1743c1b80534a6a6692686b8d104e": {
+"n": "mr-big",
+"w": [
+480,
+800
+]
+},
+"5295febfa45ab867dd49ea8392c99c39": {
+"n": "cupinzeiro",
+"w": [
+480,
+800
+]
+},
+"2ce66e3004c2f08b1e505c886b77decd": {
+"n": "di-frango",
+"w": [
+480,
+800
+]
+},
+"bc971bcb2ea594482b5da171d2415558": {
+"n": "insano",
+"w": [
+480,
+800
+]
+},
+"2e3ee1166ac9d59ee0af7acfb9c51422": {
+"n": "sertanejo",
+"w": [
+480,
+800
+]
+},
+"0e649b5e5832007b2757bcb83409206f": {
+"n": "pernil-suino",
+"w": [
+480,
+800
+]
+},
+"76c0d52ff8dbc08ddb05b49119ea5a88": {
+"n": "dog-na-chapa",
+"w": [
+480,
+800
+]
+},
+"9a25c9f2005b6a1c6e5c3f727a08afa5": {
+"n": "coracao-de-frango",
+"w": [
+480,
+800
+]
+},
+"eab987eebc57e21341a3c8918afa0f78": {
+"n": "bauru-especial",
+"w": [
+480,
+800
+]
+},
+"df0237767b8787540f4517745f0782c3": {
+"n": "x-frango",
+"w": [
+480,
+800
+]
+},
+"95f724f58d5a65368f289b65a2341436": {
+"n": "bauru",
+"w": [
+480,
+800
+]
+},
+"75e1de40cba03e48f6414089fa1ec8db": {
+"n": "torrada",
+"w": [
+480,
+800
+]
+},
+"53886a1b6c63e68e2b15dcfe064b0689": {
+"n": "misto-quente",
+"w": [
+480,
+800
+]
+},
+"a810aab1f78d005c9d9c71022bff828d": {
+"n": "batata-p",
+"w": [
+480,
+800
+]
+},
+"81d8f973b8617254c7289dda3f39c29b": {
+"n": "batata-g",
+"w": [
+480,
+800
+]
+},
+"95ca69a2cd33a1a3ce79e078128550df": {
+"n": "batata-com-cheddar-e-bacon",
+"w": [
+480,
+800
+]
+},
+"c46978beeeae3a08ab0df1ac4bff3e97": {
+"n": "batata-com-cheddar-e-calabresa",
+"w": [
+480,
+800
+]
+},
+"940f152a84c25e926ac92141d89f0146": {
+"n": "aneis-de-cebola",
+"w": [
+480,
+800
+]
+},
+"1111c177fec99911d28951cb68332477": {
+"n": "combo-1",
+"w": [
+480,
+800
+]
+},
+"b4dcf572e9baeb6a9b343cf0a0489703": {
+"n": "combo-2",
+"w": [
+480,
+800
+]
+},
+"fc9fb7df778483aaa79a59c7e52b35ec": {
+"n": "milk-shake-de-ovomaltine",
+"w": [
+480,
+800
+]
+},
+"83d6d86e075283dab2272905ee02b476": {
+"n": "milk-shake-de-morango",
+"w": [
+480,
+800
+]
+},
+"6c7d361bb72026fb0f721ce8c97a3d61": {
+"n": "jackcoffe",
+"w": [
+480,
+800
+]
+},
+"f62923c4bca1130e389f84aa255acd1f": {
+"n": "shake-coffe",
+"w": [
+480,
+800
+]
+},
+"c2ad031e2955a96acaa129dcaefa2107": {
+"n": "milk-shake-waffles",
+"w": [
+480,
+800
+]
+},
+"de48ebed40a48899f2252790ff395868": {
+"n": "acai-p",
+"w": [
+480,
+800
+]
+},
+"ec05655db2724e2eb968318ec19d1fcf": {
+"n": "acai-g",
+"w": [
+480,
+800
+]
+},
+"9c82589f6edc5916f98dd70a70fc2d10": {
+"n": "suco",
+"w": [
+480,
+800
+]
+},
+"56e6f710cb2633082490831ce44d73eb": {
+"n": "vitamina",
+"w": [
+480,
+800
+]
+},
+"eec6c0893132ff8618745b6cec311e2f": {
+"n": "suco-especial",
+"w": [
+480,
+800
+]
+},
+"15a8676c2b6393f6a258917cdc5d1019": {
+"n": "cha-gelado",
+"w": [
+480,
+800
+]
+},
+"e1e439af2cff4774f1617ec3b5247ba1": {
+"n": "refrigerante-litro",
+"w": [
+480,
+800
+]
+},
+"5c0170d704baedc8356678753dd8a2d8": {
+"n": "refrigerante-litro-coca-cola",
+"w": [
+480,
+800
+]
+},
+"efc3aeaafecaae9e685da2849c6553b5": {
+"n": "refrigerante-lata",
+"w": [
+480,
+800
+]
+},
+"d82230679acaed8b069b965a2d101952": {
+"n": "coquinha",
+"w": [
+480,
+800
+]
+},
+"10845936f4b76cb4341d769c62c8f788": {
+"n": "h2o-limoneto",
+"w": [
+480,
+800
+]
+},
+"a4ab723b347be3588f82e8eadfeac7c6": {
+"n": "agua-mineral",
+"w": [
+480,
+800
+]
+},
+"cdd8ce6cc16858313869156dd970c9f7": {
+"n": "agua-mineral-com-gas",
+"w": [
+480,
+800
+]
+}
+}
